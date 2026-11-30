@@ -670,7 +670,7 @@
       "listing_date": "2026/12/04",
       "pushed": true,
       "hot_pushed": false,
-      "last_seen": "2026-11-29T09:35:15.650646"
+      "last_seen": "2026-11-30T10:44:28.559074"
     },
     "00054": {
       "name": "和美药业─B",
@@ -802,7 +802,7 @@
       "listing_date": "2026/12/07",
       "pushed": true,
       "hot_pushed": false,
-      "last_seen": "2026-11-29T09:35:15.650781"
+      "last_seen": "2026-11-30T10:44:28.559270"
     },
     "03707": {
       "name": "贝斯特材",
@@ -814,9 +814,21 @@
       "listing_date": "2026/12/07",
       "pushed": true,
       "hot_pushed": false,
-      "last_seen": "2026-11-29T09:35:15.650918"
+      "last_seen": "2026-11-30T10:44:28.559431"
+    },
+    "00977": {
+      "name": "酷芯",
+      "score": 53.6,
+      "recommendation": "🟡 观望",
+      "subscription_multiple": 0,
+      "status": "open",
+      "apply_deadline": "2026/12/03",
+      "listing_date": "2026/12/08",
+      "pushed": true,
+      "hot_pushed": false,
+      "last_seen": "2026-11-30T10:44:35.535307"
     }
   },
   "hkex_docs": {},
-  "last_check": "2026-11-29T09:35:15.650926"
+  "last_check": "2026-11-30T10:44:35.535320"
 }
