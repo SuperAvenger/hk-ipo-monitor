@@ -5,28 +5,40 @@ on:
     # 每天北京时间 10:00 = UTC 02:00
     - cron: '0 2 * * *'
   workflow_dispatch:
+  pull_request:
+    paths:
+      - '.github/workflows/main.yml'
+      - 'src/**'
+      - 'tests/**'
+      - 'requirements.txt'
 
 permissions:
   contents: write
 
 concurrency:
-  group: ipo-monitor
+  group: ipo-monitor-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
   monitor:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
 
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
+          cache: pip
 
       - name: Install dependencies
-        run: pip install requests beautifulsoup4
+        run: pip install -r requirements.txt
+
+      - name: Run unit tests
+        run: python -m unittest discover -s tests -v
 
       - name: Run IPO Monitor
+        if: github.event_name != 'pull_request'
         env:
           FEISHU_WEBHOOK: ${{ secrets.FEISHU_WEBHOOK }}
           LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
@@ -34,7 +46,56 @@ jobs:
           LLM_MODEL: ${{ secrets.LLM_MODEL }}
         run: python src/main.py
 
+      - name: Build append-only monthly archive bundle
+        if: github.event_name != 'pull_request'
+        env:
+          APP_TIMEZONE: Asia/Shanghai
+        run: python src/archive_run.py
+
+      - name: Upload 90-day archive artifact
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-artifact@v4
+        with:
+          name: hk-ipo-monitor-archive-${{ github.run_id }}
+          path: archive_bundle/
+          retention-days: 90
+
+      - name: Sync archive bundle to ops-data-archive (optional)
+        if: github.event_name != 'pull_request'
+        env:
+          ARCHIVE_REPO_TOKEN: ${{ secrets.ARCHIVE_REPO_TOKEN }}
+          ARCHIVE_REPO: SuperAvenger/ops-data-archive
+        run: |
+          if [ -z "${ARCHIVE_REPO_TOKEN}" ]; then
+            echo "ARCHIVE_REPO_TOKEN is not configured; skipping central repo sync (90-day artifact uploaded)."
+            exit 0
+          fi
+          TMP_DIR="$(mktemp -d)"
+          trap 'rm -rf "${TMP_DIR}"' EXIT
+          AUTH_HEADER="AUTHORIZATION: basic $(printf 'x-access-token:%s' "${ARCHIVE_REPO_TOKEN}" | base64 | tr -d '\n')"
+          git -c "http.https://github.com/.extraheader=${AUTH_HEADER}" clone --depth 1 "https://github.com/${ARCHIVE_REPO}.git" "${TMP_DIR}/repo"
+          mkdir -p "${TMP_DIR}/repo/archive"
+          cp -rn archive_bundle/. "${TMP_DIR}/repo/archive/"
+          cd "${TMP_DIR}/repo"
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add archive/
+          if git diff --cached --quiet; then
+            echo "No new archive files to commit."
+            exit 0
+          fi
+          git commit -m "archive(hk-ipo-monitor): run-${GITHUB_RUN_ID} ($(date -u +%Y-%m-%dT%H:%M:%SZ))"
+          for attempt in 1 2 3; do
+            if git -c "http.https://github.com/.extraheader=${AUTH_HEADER}" push origin HEAD:main; then
+              echo "Synced archive to ${ARCHIVE_REPO}."
+              exit 0
+            fi
+            git -c "http.https://github.com/.extraheader=${AUTH_HEADER}" pull --rebase origin main
+          done
+          echo "::warning::Failed to sync archive to ${ARCHIVE_REPO} after 3 attempts; 90-day artifact remains available."
+
       - name: Persist state to git
+        if: github.event_name != 'pull_request'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
