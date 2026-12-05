@@ -797,24 +797,24 @@
       "score": 54.8,
       "recommendation": "🟡 观望",
       "subscription_multiple": 0,
-      "status": "open",
+      "status": "expired",
       "apply_deadline": "2026/12/02",
       "listing_date": "2026/12/07",
       "pushed": true,
       "hot_pushed": false,
-      "last_seen": "2026-12-02T23:29:06.474886"
+      "last_seen": "2026-12-05T09:55:22.848563"
     },
     "03707": {
       "name": "贝斯特材",
       "score": 51.6,
       "recommendation": "🟡 观望",
       "subscription_multiple": 0,
-      "status": "open",
+      "status": "expired",
       "apply_deadline": "2026/12/02",
       "listing_date": "2026/12/07",
       "pushed": true,
       "hot_pushed": false,
-      "last_seen": "2026-12-02T23:29:06.475069"
+      "last_seen": "2026-12-05T09:55:22.848760"
     },
     "00977": {
       "name": "酷芯",
@@ -826,9 +826,9 @@
       "listing_date": "2026/12/08",
       "pushed": true,
       "hot_pushed": false,
-      "last_seen": "2026-12-04T02:37:54.556764"
+      "last_seen": "2026-12-05T09:55:22.848946"
     }
   },
   "hkex_docs": {},
-  "last_check": "2026-12-04T02:37:54.556776"
+  "last_check": "2026-12-05T09:55:22.848958"
 }
