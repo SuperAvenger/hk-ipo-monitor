@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build an append-only monthly archive bundle for hk-ipo-monitor runs."""
+"""Build an append-only monthly archive bundle and Step Summary for hk-ipo-monitor runs."""
 
 from __future__ import annotations
 
@@ -8,18 +8,90 @@ import json
 import os
 import shutil
 import time
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
-from typing import Optional
+from typing import Any, Optional
 from zoneinfo import ZoneInfo
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 PROJECT_NAME = "hk-ipo-monitor"
-SCHEDULED_CRON = "0 2 * * *"
+DEFAULT_SCHEDULED_CRON = "17 2 * * *"
 
 
 def _sha256_file(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def _estimate_schedule_delay_minutes(utc_dt: datetime, cron_expr: str) -> Optional[int]:
+    parts = cron_expr.strip().split()
+    if len(parts) != 5:
+        return None
+    try:
+        minute = int(parts[0])
+        hour = int(parts[1])
+    except ValueError:
+        return None
+    candidate = utc_dt.replace(hour=hour, minute=minute, second=0, microsecond=0)
+    if candidate > utc_dt:
+        candidate -= timedelta(days=1)
+    return max(0, int((utc_dt - candidate).total_seconds() // 60))
+
+
+def _load_run_stats(staging_dir: Path) -> dict[str, Any]:
+    stats_file = staging_dir / "run-stats.json"
+    if not stats_file.exists():
+        return {}
+    try:
+        data = json.loads(stats_file.read_text(encoding="utf-8"))
+        return data if isinstance(data, dict) else {}
+    except Exception:
+        return {}
+
+
+def format_step_summary(run_meta: dict[str, Any], run_dir: Path) -> str:
+    delay = run_meta.get("schedule_delay_minutes")
+    delay_text = f"{delay} min" if isinstance(delay, int) else "N/A"
+    fetch_stats = (run_meta.get("run_stats") or {}).get("fetch_stats") or {}
+    lines = [
+        "## 🇭🇰 HK IPO Monitor Run Summary",
+        "",
+        "| Metric | Value |",
+        "|---|---|",
+        f"| Trigger | `{run_meta.get('trigger_event', 'local')}` (`{run_meta.get('scheduled_cron')}`) |",
+        f"| Executed (Local) | `{run_meta.get('executed_at_local')}` |",
+        f"| Schedule Delay | `{delay_text}` |",
+        f"| Tracked IPOs | **{run_meta.get('tracked_ipo_count', 0)}** (pushed: {run_meta.get('pushed_count', 0)}, hot: {run_meta.get('hot_pushed_count', 0)}) |",
+        f"| HKEX Docs Indexed | **{run_meta.get('hkex_docs_count', 0)}** stocks |",
+        f"| History Records | **{run_meta.get('history_record_count', 0)}** |",
+        f"| Archive Path | `{run_dir.name}` |",
+    ]
+    if fetch_stats:
+        lines.extend([
+            "",
+            "### Data Source Health",
+            "",
+            "| Source | Count |",
+            "|---|---:|",
+            f"| AAStocks Upcoming/Grey | {fetch_stats.get('aastocks_upcoming', 0)} |",
+            f"| AAStocks Detail Enriched | {fetch_stats.get('aastocks_detail_enriched', 0)} |",
+            f"| AAStocks Subscription Non-Zero | {fetch_stats.get('aastocks_subscription_nonzero', 0)} / {fetch_stats.get('aastocks_subscription_codes', 0)} |",
+            f"| HKEX Official Docs (30700/15100) | {fetch_stats.get('hkex_docs', 0)} ({fetch_stats.get('hkex_stocks', 0)} stocks) |",
+            f"| Xueqiu (optional) | {fetch_stats.get('xueqiu_ipos', 0)} |",
+        ])
+        if fetch_stats.get("hkex_docs", 0) == 0:
+            lines.extend(["", "> ⚠️ **Warning**: HKEX official IPO search returned 0 documents in this run."])
+    return "\n".join(lines) + "\n"
+
+
+def _write_step_summary(markdown: str) -> None:
+    summary_path = os.environ.get("GITHUB_STEP_SUMMARY", "").strip()
+    if not summary_path:
+        return
+    try:
+        with open(summary_path, "a", encoding="utf-8") as fh:
+            fh.write(markdown)
+    except OSError:
+        pass
 
 
 def build_archive_bundle(
@@ -27,15 +99,20 @@ def build_archive_bundle(
     bundle_root: Optional[Path] = None,
     now_utc: Optional[datetime] = None,
     run_id: Optional[str] = None,
+    staging_dir: Optional[Path] = None,
 ) -> Path:
     tz_name = os.environ.get("APP_TIMEZONE", "Asia/Shanghai")
     tz = ZoneInfo(tz_name)
     utc_dt = (now_utc or datetime.now(timezone.utc)).astimezone(timezone.utc)
     local_dt = utc_dt.astimezone(tz)
+    scheduled_cron = os.environ.get("SCHEDULED_CRON", "").strip() or DEFAULT_SCHEDULED_CRON
 
     src_data = Path(data_dir) if data_dir else Path(os.environ.get("DATA_DIR", "").strip() or (REPO_ROOT / "data"))
     root_dir = Path(bundle_root) if bundle_root else Path(
         os.environ.get("ARCHIVE_BUNDLE_DIR", "").strip() or (REPO_ROOT / "archive_bundle")
+    )
+    stg_dir = Path(staging_dir) if staging_dir else Path(
+        os.environ.get("ARCHIVE_STAGING_DIR", "").strip() or (REPO_ROOT / "archive_staging")
     )
 
     resolved_run_id = run_id or os.environ.get("GITHUB_RUN_ID", "").strip() or f"local-{int(time.time())}"
@@ -83,25 +160,36 @@ def build_archive_bundle(
         except Exception:
             history_record_count = 0
 
+    run_stats = _load_run_stats(stg_dir)
     delivery_payload = {
         "schema_version": "1.0",
         "channel": "feishu",
         "tracked_ipo_count": tracked_ipo_count,
         "pushed_total": pushed_count,
         "hot_pushed_total": hot_pushed_count,
+        "new_pushed_this_run": run_stats.get("new_pushed"),
+        "hot_pushed_this_run": run_stats.get("hot_pushed"),
         "error_summary": None,
     }
     delivery_dst = run_dir / "delivery.json"
     delivery_dst.write_text(json.dumps(delivery_payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     files_sha256["delivery.json"] = _sha256_file(delivery_dst)
 
-    run_meta = {
+    trigger_event = os.environ.get("GITHUB_EVENT_NAME", "local")
+    delay_minutes = (
+        _estimate_schedule_delay_minutes(utc_dt, scheduled_cron)
+        if trigger_event == "schedule"
+        else None
+    )
+
+    run_meta: dict[str, Any] = {
         "schema_version": "1.0",
         "project": PROJECT_NAME,
         "run_id": str(resolved_run_id),
-        "trigger_event": os.environ.get("GITHUB_EVENT_NAME", "local"),
+        "trigger_event": trigger_event,
         "git_sha": os.environ.get("GITHUB_SHA", "local"),
-        "scheduled_cron": SCHEDULED_CRON,
+        "scheduled_cron": scheduled_cron,
+        "schedule_delay_minutes": delay_minutes,
         "timezone": tz_name,
         "executed_at_utc": utc_dt.isoformat().replace("+00:00", "Z"),
         "executed_at_local": local_dt.isoformat(),
@@ -110,11 +198,13 @@ def build_archive_bundle(
         "hot_pushed_count": hot_pushed_count,
         "hkex_docs_count": hkex_docs_count,
         "history_record_count": history_record_count,
+        "run_stats": run_stats,
         "files_sha256": files_sha256,
     }
     (run_dir / "run-meta.json").write_text(
         json.dumps(run_meta, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
     )
+    _write_step_summary(format_step_summary(run_meta, run_dir))
     return run_dir
 
 
