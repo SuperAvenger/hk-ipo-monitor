@@ -16,6 +16,7 @@ env/
 src/data/history.json
 data/history.json
 archive_bundle/
+archive_staging/
 
 # IDE
 .vscode/

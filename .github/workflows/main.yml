@@ -2,31 +2,32 @@ name: HK IPO Monitor
 
 on:
   schedule:
-    # 每天北京时间 10:00 = UTC 02:00
-    - cron: '0 2 * * *'
+    # 每天北京时间 10:17 (UTC 02:17) — 错峰避开整点队列拥堵
+    - cron: '17 2 * * *'
   workflow_dispatch:
   pull_request:
     paths:
       - '.github/workflows/main.yml'
+      - '.github/dependabot.yml'
       - 'src/**'
       - 'tests/**'
       - 'requirements.txt'
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: ipo-monitor-${{ github.ref }}
-  cancel-in-progress: false
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-  monitor:
+  test:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.11'
           cache: pip
@@ -37,8 +38,25 @@ jobs:
       - name: Run unit tests
         run: python -m unittest discover -s tests -v
 
+  monitor:
+    if: github.event_name != 'pull_request'
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.11'
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
       - name: Run IPO Monitor
-        if: github.event_name != 'pull_request'
         env:
           FEISHU_WEBHOOK: ${{ secrets.FEISHU_WEBHOOK }}
           LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
@@ -46,34 +64,74 @@ jobs:
           LLM_MODEL: ${{ secrets.LLM_MODEL }}
         run: python src/main.py
 
-      - name: Build append-only monthly archive bundle
-        if: github.event_name != 'pull_request'
+      - name: Persist state to git (with rebase retry)
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/state.json
+          if git diff --cached --quiet; then
+            echo "No state changes to commit."
+            exit 0
+          fi
+          git commit -m "chore: update IPO state [skip ci]"
+          for attempt in 1 2 3; do
+            if git push origin HEAD:main; then
+              echo "Persisted data/state.json to main."
+              exit 0
+            fi
+            git fetch origin main
+            git rebase origin/main
+          done
+          echo "::error::Failed to persist data/state.json after 3 attempts"
+          exit 1
+
+      - name: Build append-only monthly archive bundle & summary
+        continue-on-error: true
         env:
           APP_TIMEZONE: Asia/Shanghai
+          SCHEDULED_CRON: '17 2 * * *'
         run: python src/archive_run.py
 
       - name: Upload 90-day archive artifact
-        if: github.event_name != 'pull_request'
-        uses: actions/upload-artifact@v4
+        continue-on-error: true
+        uses: actions/upload-artifact@v7
         with:
           name: hk-ipo-monitor-archive-${{ github.run_id }}
           path: archive_bundle/
           retention-days: 90
+          if-no-files-found: warn
 
-      - name: Sync archive bundle to ops-data-archive (optional)
-        if: github.event_name != 'pull_request'
+      - name: Sync archive bundle to ops-data-archive
+        continue-on-error: true
         env:
+          ARCHIVE_REPO_DEPLOY_KEY: ${{ secrets.ARCHIVE_REPO_DEPLOY_KEY }}
           ARCHIVE_REPO_TOKEN: ${{ secrets.ARCHIVE_REPO_TOKEN }}
           ARCHIVE_REPO: SuperAvenger/ops-data-archive
         run: |
-          if [ -z "${ARCHIVE_REPO_TOKEN}" ]; then
-            echo "ARCHIVE_REPO_TOKEN is not configured; skipping central repo sync (90-day artifact uploaded)."
+          if [ ! -d archive_bundle ]; then
+            echo "::warning::archive_bundle not found; skipping central repo sync."
+            exit 0
+          fi
+          if [ -z "${ARCHIVE_REPO_DEPLOY_KEY}" ] && [ -z "${ARCHIVE_REPO_TOKEN}" ]; then
+            echo "Neither ARCHIVE_REPO_DEPLOY_KEY nor ARCHIVE_REPO_TOKEN is configured; skipping central repo sync."
             exit 0
           fi
           TMP_DIR="$(mktemp -d)"
           trap 'rm -rf "${TMP_DIR}"' EXIT
-          AUTH_HEADER="AUTHORIZATION: basic $(printf 'x-access-token:%s' "${ARCHIVE_REPO_TOKEN}" | base64 | tr -d '\n')"
-          git -c "http.https://github.com/.extraheader=${AUTH_HEADER}" clone --depth 1 "https://github.com/${ARCHIVE_REPO}.git" "${TMP_DIR}/repo"
+          chmod 700 "${TMP_DIR}"
+
+          if [ -n "${ARCHIVE_REPO_DEPLOY_KEY}" ]; then
+            printf '%s\n' "${ARCHIVE_REPO_DEPLOY_KEY}" > "${TMP_DIR}/deploy_key"
+            chmod 600 "${TMP_DIR}/deploy_key"
+            export GIT_SSH_COMMAND="ssh -i ${TMP_DIR}/deploy_key -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new -o UserKnownHostsFile=${TMP_DIR}/known_hosts"
+            REMOTE_URL="git@github.com:${ARCHIVE_REPO}.git"
+            git clone "${REMOTE_URL}" "${TMP_DIR}/repo"
+          else
+            AUTH_HEADER="AUTHORIZATION: basic $(printf 'x-access-token:%s' "${ARCHIVE_REPO_TOKEN}" | base64 | tr -d '\n')"
+            REMOTE_URL="https://github.com/${ARCHIVE_REPO}.git"
+            git -c "http.https://github.com/.extraheader=${AUTH_HEADER}" clone "${REMOTE_URL}" "${TMP_DIR}/repo"
+          fi
+
           mkdir -p "${TMP_DIR}/repo/archive"
           cp -rn archive_bundle/. "${TMP_DIR}/repo/archive/"
           cd "${TMP_DIR}/repo"
@@ -86,21 +144,52 @@ jobs:
           fi
           git commit -m "archive(hk-ipo-monitor): run-${GITHUB_RUN_ID} ($(date -u +%Y-%m-%dT%H:%M:%SZ))"
           for attempt in 1 2 3; do
-            if git -c "http.https://github.com/.extraheader=${AUTH_HEADER}" push origin HEAD:main; then
-              echo "Synced archive to ${ARCHIVE_REPO}."
-              exit 0
+            if [ -n "${ARCHIVE_REPO_DEPLOY_KEY}" ]; then
+              if git push origin HEAD:main; then
+                echo "Synced archive to ${ARCHIVE_REPO} via Deploy Key."
+                exit 0
+              fi
+              git fetch origin main && git rebase origin/main
+            else
+              if git -c "http.https://github.com/.extraheader=${AUTH_HEADER}" push origin HEAD:main; then
+                echo "Synced archive to ${ARCHIVE_REPO} via PAT."
+                exit 0
+              fi
+              git -c "http.https://github.com/.extraheader=${AUTH_HEADER}" fetch origin main && git rebase origin/main
             fi
-            git -c "http.https://github.com/.extraheader=${AUTH_HEADER}" pull --rebase origin main
           done
           echo "::warning::Failed to sync archive to ${ARCHIVE_REPO} after 3 attempts; 90-day artifact remains available."
 
-      - name: Persist state to git
-        if: github.event_name != 'pull_request'
+      - name: Notify Feishu on failure
+        if: failure()
+        continue-on-error: true
+        env:
+          FEISHU_WEBHOOK: ${{ secrets.FEISHU_WEBHOOK }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/state.json
-          if ! git diff --cached --quiet; then
-            git commit -m "chore: update IPO state [skip ci]"
-            git push
+          if [ -z "${FEISHU_WEBHOOK}" ]; then
+            exit 0
           fi
+          python3 - <<'PY'
+          import json, os, pathlib, requests
+          stats = pathlib.Path("archive_staging/run-stats.json")
+          if stats.exists():
+              try:
+                  if json.loads(stats.read_text(encoding="utf-8")).get("error_notified"):
+                      raise SystemExit(0)
+              except Exception:
+                  pass
+          webhook = os.environ["FEISHU_WEBHOOK"]
+          run_url = os.environ["RUN_URL"]
+          payload = {
+              "msg_type": "text",
+              "content": {
+                  "text": (
+                      "⚠️ HK IPO Monitor 定时任务运行失败，请检查港股打新监控状态与 data/state.json 持久化。\n"
+                      f"排查日志：{run_url}"
+                  )
+              },
+          }
+          resp = requests.post(webhook, json=payload, timeout=15)
+          resp.raise_for_status()
+          PY
