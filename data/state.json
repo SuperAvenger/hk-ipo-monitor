@@ -838,7 +838,7 @@
       "listing_date": "2026/12/15",
       "pushed": true,
       "hot_pushed": false,
-      "last_seen": "2026-12-08T13:23:09.570142"
+      "last_seen": "2026-12-09T14:59:42.532332"
     },
     "07682": {
       "name": "保济元和TCM",
@@ -850,7 +850,7 @@
       "listing_date": "2026/12/16",
       "pushed": true,
       "hot_pushed": false,
-      "last_seen": "2026-12-08T13:23:14.039380"
+      "last_seen": "2026-12-09T14:59:42.532512"
     }
   },
   "hkex_docs": {
@@ -873,5 +873,5 @@
       }
     ]
   },
-  "last_check": "2026-12-08T13:23:14.039419"
+  "last_check": "2026-12-09T14:59:42.532524"
 }
