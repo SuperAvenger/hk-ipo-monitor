@@ -833,12 +833,12 @@
       "score": 49.8,
       "recommendation": "🟡 观望",
       "subscription_multiple": 0,
-      "status": "open",
+      "status": "expired",
       "apply_deadline": "2026/12/10",
       "listing_date": "2026/12/15",
       "pushed": true,
       "hot_pushed": false,
-      "last_seen": "2026-12-10T16:57:19.970278"
+      "last_seen": "2026-12-11T18:19:56.463385"
     },
     "07682": {
       "name": "保济元和TCM",
@@ -850,7 +850,7 @@
       "listing_date": "2026/12/16",
       "pushed": true,
       "hot_pushed": false,
-      "last_seen": "2026-12-10T16:57:19.970485"
+      "last_seen": "2026-12-11T18:19:56.463596"
     },
     "06800": {
       "name": "晶存科技",
@@ -862,7 +862,7 @@
       "listing_date": "2026/12/18",
       "pushed": true,
       "hot_pushed": false,
-      "last_seen": "2026-12-10T16:57:25.579262"
+      "last_seen": "2026-12-11T18:19:56.463777"
     }
   },
   "hkex_docs": {
@@ -894,5 +894,5 @@
       }
     ]
   },
-  "last_check": "2026-12-10T16:57:25.579282"
+  "last_check": "2026-12-11T18:19:56.463797"
 }
