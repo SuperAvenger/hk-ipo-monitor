@@ -845,12 +845,12 @@
       "score": 60.1,
       "recommendation": "🟠 建议申购",
       "subscription_multiple": 0,
-      "status": "expired",
-      "apply_deadline": "2026/12/11",
+      "status": "open",
+      "apply_deadline": "",
       "listing_date": "2026/12/16",
       "pushed": true,
       "hot_pushed": false,
-      "last_seen": "2026-12-13T16:07:39.146466"
+      "last_seen": "2026-12-14T17:35:17.520373"
     },
     "06800": {
       "name": "晶存科技",
@@ -862,7 +862,7 @@
       "listing_date": "2026/12/18",
       "pushed": true,
       "hot_pushed": false,
-      "last_seen": "2026-12-13T16:07:39.146582"
+      "last_seen": "2026-12-14T17:35:17.520565"
     }
   },
   "hkex_docs": {
@@ -894,5 +894,5 @@
       }
     ]
   },
-  "last_check": "2026-12-13T16:07:39.146594"
+  "last_check": "2026-12-14T17:35:17.520581"
 }
