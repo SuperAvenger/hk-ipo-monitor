@@ -832,7 +832,7 @@
       "name": "坦博尔",
       "score": 49.8,
       "recommendation": "🟡 观望",
-      "subscription_multiple": 0,
+      "subscription_multiple": 292.8,
       "status": "open",
       "apply_deadline": "",
       "listing_date": "2026/12/15",
@@ -862,7 +862,7 @@
       "listing_date": "2026/12/18",
       "pushed": true,
       "hot_pushed": false,
-      "last_seen": "2026-12-14T17:35:17.520565"
+      "last_seen": "2026-12-15T21:47:45.562462"
     }
   },
   "hkex_docs": {
@@ -894,5 +894,5 @@
       }
     ]
   },
-  "last_check": "2026-12-14T17:35:17.520581"
+  "last_check": "2026-12-15T21:47:45.562478"
 }
