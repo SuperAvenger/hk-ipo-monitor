@@ -844,7 +844,7 @@
       "name": "保济元和TCM",
       "score": 60.1,
       "recommendation": "🟠 建议申购",
-      "subscription_multiple": 0,
+      "subscription_multiple": 3007.3,
       "status": "open",
       "apply_deadline": "",
       "listing_date": "2026/12/16",
@@ -857,12 +857,12 @@
       "score": 59.1,
       "recommendation": "🟠 建议申购",
       "subscription_multiple": 0,
-      "status": "open",
+      "status": "expired",
       "apply_deadline": "2026/12/15",
       "listing_date": "2026/12/18",
       "pushed": true,
       "hot_pushed": false,
-      "last_seen": "2026-12-15T21:47:45.562462"
+      "last_seen": "2026-12-16T13:33:11.596151"
     }
   },
   "hkex_docs": {
@@ -894,5 +894,5 @@
       }
     ]
   },
-  "last_check": "2026-12-15T21:47:45.562478"
+  "last_check": "2026-12-16T13:33:11.596166"
 }
