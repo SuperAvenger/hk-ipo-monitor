@@ -857,12 +857,12 @@
       "score": 59.1,
       "recommendation": "🟠 建议申购",
       "subscription_multiple": 0,
-      "status": "expired",
-      "apply_deadline": "2026/12/15",
+      "status": "open",
+      "apply_deadline": "",
       "listing_date": "2026/12/18",
       "pushed": true,
       "hot_pushed": false,
-      "last_seen": "2026-12-16T13:33:11.596151"
+      "last_seen": "2026-12-17T08:31:48.783509"
     }
   },
   "hkex_docs": {
@@ -894,5 +894,5 @@
       }
     ]
   },
-  "last_check": "2026-12-16T13:33:11.596166"
+  "last_check": "2026-12-17T08:31:48.783528"
 }
