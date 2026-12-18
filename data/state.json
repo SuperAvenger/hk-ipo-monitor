@@ -856,13 +856,37 @@
       "name": "晶存科技",
       "score": 59.1,
       "recommendation": "🟠 建议申购",
-      "subscription_multiple": 0,
+      "subscription_multiple": 712.9,
       "status": "open",
       "apply_deadline": "",
       "listing_date": "2026/12/18",
       "pushed": true,
       "hot_pushed": false,
       "last_seen": "2026-12-17T08:31:48.783509"
+    },
+    "03917": {
+      "name": "昆仑新材",
+      "score": 49.8,
+      "recommendation": "🟡 观望",
+      "subscription_multiple": 0,
+      "status": "open",
+      "apply_deadline": "2026/12/23",
+      "listing_date": "2026/12/29",
+      "pushed": true,
+      "hot_pushed": false,
+      "last_seen": "2026-12-18T08:25:06.533874"
+    },
+    "09875": {
+      "name": "瑶芯微",
+      "score": 62.1,
+      "recommendation": "🟠 建议申购",
+      "subscription_multiple": 0,
+      "status": "open",
+      "apply_deadline": "2026/12/23",
+      "listing_date": "2026/12/29",
+      "pushed": true,
+      "hot_pushed": false,
+      "last_seen": "2026-12-18T08:25:12.469936"
     }
   },
   "hkex_docs": {
@@ -892,7 +916,25 @@
         "date": "10/12/2026 06:13",
         "doc_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1210/2026121000034_c.pdf"
       }
+    ],
+    "03917": [
+      {
+        "news_id": "12458701",
+        "title": "全球發售",
+        "doc_category": "prospectus",
+        "date": "18/12/2026 06:14",
+        "doc_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1218/2026121800022_c.pdf"
+      }
+    ],
+    "09875": [
+      {
+        "news_id": "12458723",
+        "title": "全球發售",
+        "doc_category": "prospectus",
+        "date": "18/12/2026 06:41",
+        "doc_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1218/2026121800110_c.pdf"
+      }
     ]
   },
-  "last_check": "2026-12-17T08:31:48.783528"
+  "last_check": "2026-12-18T08:25:12.469953"
 }
