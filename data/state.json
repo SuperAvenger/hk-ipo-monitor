@@ -874,7 +874,7 @@
       "listing_date": "2026/12/29",
       "pushed": true,
       "hot_pushed": false,
-      "last_seen": "2026-12-20T08:18:56.162821"
+      "last_seen": "2026-12-21T09:03:59.477234"
     },
     "09875": {
       "name": "瑶芯微",
@@ -886,7 +886,55 @@
       "listing_date": "2026/12/29",
       "pushed": true,
       "hot_pushed": false,
-      "last_seen": "2026-12-20T08:18:56.163048"
+      "last_seen": "2026-12-21T09:03:59.477435"
+    },
+    "03257": {
+      "name": "精实测控",
+      "score": 51.6,
+      "recommendation": "🟡 观望",
+      "subscription_multiple": 0,
+      "status": "open",
+      "apply_deadline": "2026/12/24",
+      "listing_date": "2026/12/30",
+      "pushed": true,
+      "hot_pushed": false,
+      "last_seen": "2026-12-21T09:04:05.565604"
+    },
+    "03671": {
+      "name": "优艾智合机器人",
+      "score": 56.8,
+      "recommendation": "🟡 观望",
+      "subscription_multiple": 0,
+      "status": "open",
+      "apply_deadline": "2026/12/24",
+      "listing_date": "2026/12/30",
+      "pushed": true,
+      "hot_pushed": false,
+      "last_seen": "2026-12-21T09:04:09.958684"
+    },
+    "06155": {
+      "name": "曦华科技",
+      "score": 55.1,
+      "recommendation": "🟡 观望",
+      "subscription_multiple": 0,
+      "status": "open",
+      "apply_deadline": "2026/12/24",
+      "listing_date": "2026/12/30",
+      "pushed": true,
+      "hot_pushed": false,
+      "last_seen": "2026-12-21T09:04:14.447119"
+    },
+    "06678": {
+      "name": "芯天下",
+      "score": 51.6,
+      "recommendation": "🟡 观望",
+      "subscription_multiple": 0,
+      "status": "open",
+      "apply_deadline": "2026/12/24",
+      "listing_date": "2026/12/30",
+      "pushed": true,
+      "hot_pushed": false,
+      "last_seen": "2026-12-21T09:04:19.261736"
     }
   },
   "hkex_docs": {
@@ -934,7 +982,43 @@
         "date": "18/12/2026 06:41",
         "doc_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1218/2026121800110_c.pdf"
       }
+    ],
+    "03257": [
+      {
+        "news_id": "12460456",
+        "title": "全球發售",
+        "doc_category": "prospectus",
+        "date": "21/12/2026 06:13",
+        "doc_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1221/2026122100014_c.pdf"
+      }
+    ],
+    "03671": [
+      {
+        "news_id": "12460464",
+        "title": "全球發售",
+        "doc_category": "prospectus",
+        "date": "21/12/2026 06:43",
+        "doc_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1221/2026122100044_c.pdf"
+      }
+    ],
+    "06155": [
+      {
+        "news_id": "12460454",
+        "title": "全球發售",
+        "doc_category": "prospectus",
+        "date": "21/12/2026 06:11",
+        "doc_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1221/2026122100012_c.pdf"
+      }
+    ],
+    "06678": [
+      {
+        "news_id": "12460478",
+        "title": "全球發售",
+        "doc_category": "prospectus",
+        "date": "21/12/2026 07:25",
+        "doc_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1221/2026122100110_c.pdf"
+      }
     ]
   },
-  "last_check": "2026-12-20T08:18:56.163057"
+  "last_check": "2026-12-21T09:04:19.261755"
 }
