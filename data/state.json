@@ -874,7 +874,7 @@
       "listing_date": "2026/12/29",
       "pushed": true,
       "hot_pushed": false,
-      "last_seen": "2026-12-22T09:03:13.352783"
+      "last_seen": "2026-12-23T08:52:50.139442"
     },
     "09875": {
       "name": "瑶芯微",
@@ -886,7 +886,7 @@
       "listing_date": "2026/12/29",
       "pushed": true,
       "hot_pushed": false,
-      "last_seen": "2026-12-22T09:03:13.352922"
+      "last_seen": "2026-12-23T08:52:50.139585"
     },
     "03257": {
       "name": "精实测控",
@@ -898,7 +898,7 @@
       "listing_date": "2026/12/30",
       "pushed": true,
       "hot_pushed": false,
-      "last_seen": "2026-12-22T09:03:13.353052"
+      "last_seen": "2026-12-23T08:52:50.139710"
     },
     "03671": {
       "name": "优艾智合机器人",
@@ -910,7 +910,7 @@
       "listing_date": "2026/12/30",
       "pushed": true,
       "hot_pushed": false,
-      "last_seen": "2026-12-22T09:03:13.353153"
+      "last_seen": "2026-12-23T08:52:50.139806"
     },
     "06155": {
       "name": "曦华科技",
@@ -922,7 +922,7 @@
       "listing_date": "2026/12/30",
       "pushed": true,
       "hot_pushed": false,
-      "last_seen": "2026-12-22T09:03:13.353238"
+      "last_seen": "2026-12-23T08:52:50.139894"
     },
     "06678": {
       "name": "芯天下",
@@ -934,7 +934,7 @@
       "listing_date": "2026/12/30",
       "pushed": true,
       "hot_pushed": false,
-      "last_seen": "2026-12-22T09:03:13.353354"
+      "last_seen": "2026-12-23T08:52:50.139976"
     }
   },
   "hkex_docs": {
@@ -1020,5 +1020,5 @@
       }
     ]
   },
-  "last_check": "2026-12-22T09:03:13.353364"
+  "last_check": "2026-12-23T08:52:50.139985"
 }
