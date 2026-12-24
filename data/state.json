@@ -869,24 +869,24 @@
       "score": 49.8,
       "recommendation": "🟡 观望",
       "subscription_multiple": 0,
-      "status": "open",
+      "status": "expired",
       "apply_deadline": "2026/12/23",
       "listing_date": "2026/12/29",
       "pushed": true,
       "hot_pushed": false,
-      "last_seen": "2026-12-23T08:52:50.139442"
+      "last_seen": "2026-12-24T08:57:41.786896"
     },
     "09875": {
       "name": "瑶芯微",
       "score": 62.1,
       "recommendation": "🟠 建议申购",
       "subscription_multiple": 0,
-      "status": "open",
+      "status": "expired",
       "apply_deadline": "2026/12/23",
       "listing_date": "2026/12/29",
       "pushed": true,
       "hot_pushed": false,
-      "last_seen": "2026-12-23T08:52:50.139585"
+      "last_seen": "2026-12-24T08:57:41.787090"
     },
     "03257": {
       "name": "精实测控",
@@ -898,7 +898,7 @@
       "listing_date": "2026/12/30",
       "pushed": true,
       "hot_pushed": false,
-      "last_seen": "2026-12-23T08:52:50.139710"
+      "last_seen": "2026-12-24T08:57:41.787226"
     },
     "03671": {
       "name": "优艾智合机器人",
@@ -910,7 +910,7 @@
       "listing_date": "2026/12/30",
       "pushed": true,
       "hot_pushed": false,
-      "last_seen": "2026-12-23T08:52:50.139806"
+      "last_seen": "2026-12-24T08:57:41.787348"
     },
     "06155": {
       "name": "曦华科技",
@@ -922,7 +922,7 @@
       "listing_date": "2026/12/30",
       "pushed": true,
       "hot_pushed": false,
-      "last_seen": "2026-12-23T08:52:50.139894"
+      "last_seen": "2026-12-24T08:57:41.787445"
     },
     "06678": {
       "name": "芯天下",
@@ -934,7 +934,19 @@
       "listing_date": "2026/12/30",
       "pushed": true,
       "hot_pushed": false,
-      "last_seen": "2026-12-23T08:52:50.139976"
+      "last_seen": "2026-12-24T08:57:41.787536"
+    },
+    "01998": {
+      "name": "亚博科技控股",
+      "score": 52.2,
+      "recommendation": "🟡 观望",
+      "subscription_multiple": 0,
+      "status": "open",
+      "apply_deadline": "N/A",
+      "listing_date": "2027/01/05",
+      "pushed": true,
+      "hot_pushed": false,
+      "last_seen": "2026-12-24T08:57:49.141850"
     }
   },
   "hkex_docs": {
@@ -1020,5 +1032,5 @@
       }
     ]
   },
-  "last_check": "2026-12-23T08:52:50.139985"
+  "last_check": "2026-12-24T08:57:49.141866"
 }
