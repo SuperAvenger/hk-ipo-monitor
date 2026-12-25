@@ -874,7 +874,7 @@
       "listing_date": "2026/12/29",
       "pushed": true,
       "hot_pushed": false,
-      "last_seen": "2026-12-24T08:57:41.786896"
+      "last_seen": "2026-12-25T09:08:06.022195"
     },
     "09875": {
       "name": "瑶芯微",
@@ -886,55 +886,55 @@
       "listing_date": "2026/12/29",
       "pushed": true,
       "hot_pushed": false,
-      "last_seen": "2026-12-24T08:57:41.787090"
+      "last_seen": "2026-12-25T09:08:06.022318"
     },
     "03257": {
       "name": "精实测控",
       "score": 51.6,
       "recommendation": "🟡 观望",
       "subscription_multiple": 0,
-      "status": "open",
+      "status": "expired",
       "apply_deadline": "2026/12/24",
       "listing_date": "2026/12/30",
       "pushed": true,
       "hot_pushed": false,
-      "last_seen": "2026-12-24T08:57:41.787226"
+      "last_seen": "2026-12-25T09:08:06.022411"
     },
     "03671": {
       "name": "优艾智合机器人",
       "score": 56.8,
       "recommendation": "🟡 观望",
       "subscription_multiple": 0,
-      "status": "open",
+      "status": "expired",
       "apply_deadline": "2026/12/24",
       "listing_date": "2026/12/30",
       "pushed": true,
       "hot_pushed": false,
-      "last_seen": "2026-12-24T08:57:41.787348"
+      "last_seen": "2026-12-25T09:08:06.022486"
     },
     "06155": {
       "name": "曦华科技",
       "score": 62.1,
       "recommendation": "🟠 建议申购",
       "subscription_multiple": 0,
-      "status": "open",
+      "status": "expired",
       "apply_deadline": "2026/12/24",
       "listing_date": "2026/12/30",
       "pushed": true,
       "hot_pushed": false,
-      "last_seen": "2026-12-24T08:57:41.787445"
+      "last_seen": "2026-12-25T09:08:06.022551"
     },
     "06678": {
       "name": "芯天下",
       "score": 62.1,
       "recommendation": "🟠 建议申购",
       "subscription_multiple": 0,
-      "status": "open",
+      "status": "expired",
       "apply_deadline": "2026/12/24",
       "listing_date": "2026/12/30",
       "pushed": true,
       "hot_pushed": false,
-      "last_seen": "2026-12-24T08:57:41.787536"
+      "last_seen": "2026-12-25T09:08:06.022611"
     },
     "01998": {
       "name": "亚博科技控股",
@@ -946,7 +946,19 @@
       "listing_date": "2027/01/05",
       "pushed": true,
       "hot_pushed": false,
-      "last_seen": "2026-12-24T08:57:49.141850"
+      "last_seen": "2026-12-25T09:08:13.772827"
+    },
+    "03927": {
+      "name": "捷利交易宝",
+      "score": 43.5,
+      "recommendation": "⚫ 建议回避",
+      "subscription_multiple": 0,
+      "status": "open",
+      "apply_deadline": "N/A",
+      "listing_date": "2027/01/04",
+      "pushed": true,
+      "hot_pushed": false,
+      "last_seen": "2026-12-25T09:08:13.772692"
     }
   },
   "hkex_docs": {
@@ -1032,5 +1044,5 @@
       }
     ]
   },
-  "last_check": "2026-12-24T08:57:49.141866"
+  "last_check": "2026-12-25T09:08:13.772832"
 }
