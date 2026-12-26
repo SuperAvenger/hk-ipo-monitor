@@ -874,7 +874,7 @@
       "listing_date": "2026/12/29",
       "pushed": true,
       "hot_pushed": false,
-      "last_seen": "2026-12-25T09:08:06.022195"
+      "last_seen": "2026-12-26T08:46:07.798048"
     },
     "09875": {
       "name": "瑶芯微",
@@ -886,7 +886,7 @@
       "listing_date": "2026/12/29",
       "pushed": true,
       "hot_pushed": false,
-      "last_seen": "2026-12-25T09:08:06.022318"
+      "last_seen": "2026-12-26T08:46:07.798221"
     },
     "03257": {
       "name": "精实测控",
@@ -898,7 +898,7 @@
       "listing_date": "2026/12/30",
       "pushed": true,
       "hot_pushed": false,
-      "last_seen": "2026-12-25T09:08:06.022411"
+      "last_seen": "2026-12-26T08:46:07.798377"
     },
     "03671": {
       "name": "优艾智合机器人",
@@ -910,7 +910,7 @@
       "listing_date": "2026/12/30",
       "pushed": true,
       "hot_pushed": false,
-      "last_seen": "2026-12-25T09:08:06.022486"
+      "last_seen": "2026-12-26T08:46:07.798474"
     },
     "06155": {
       "name": "曦华科技",
@@ -922,7 +922,7 @@
       "listing_date": "2026/12/30",
       "pushed": true,
       "hot_pushed": false,
-      "last_seen": "2026-12-25T09:08:06.022551"
+      "last_seen": "2026-12-26T08:46:07.798543"
     },
     "06678": {
       "name": "芯天下",
@@ -934,7 +934,7 @@
       "listing_date": "2026/12/30",
       "pushed": true,
       "hot_pushed": false,
-      "last_seen": "2026-12-25T09:08:06.022611"
+      "last_seen": "2026-12-26T08:46:07.798627"
     },
     "01998": {
       "name": "亚博科技控股",
@@ -946,7 +946,7 @@
       "listing_date": "2027/01/05",
       "pushed": true,
       "hot_pushed": false,
-      "last_seen": "2026-12-25T09:08:13.772827"
+      "last_seen": "2026-12-26T08:46:07.798743"
     },
     "03927": {
       "name": "捷利交易宝",
@@ -958,7 +958,7 @@
       "listing_date": "2027/01/04",
       "pushed": true,
       "hot_pushed": false,
-      "last_seen": "2026-12-25T09:08:13.772692"
+      "last_seen": "2026-12-26T08:46:07.798689"
     }
   },
   "hkex_docs": {
@@ -1044,5 +1044,5 @@
       }
     ]
   },
-  "last_check": "2026-12-25T09:08:13.772832"
+  "last_check": "2026-12-26T08:46:07.798748"
 }
